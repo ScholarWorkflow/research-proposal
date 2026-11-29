@@ -482,7 +482,7 @@ class VerdictRecordTests(ComponentCase):
     def test_no_remaining_research_needs_no_zero_gate(self):
         """`no_remaining_research` 不在九项里，不要求哪一项为 0，也不引用分数。"""
         item = record(gate="hard_stop", total=None, stop_reason="no_remaining_research",
-                      missing=["先补题面与已有输出清单"])
+                      missing=["情形二：做完后没有剩余判断，原句见证据"])
         self.assertEqual(self.save(self.materials(candidate_scores=payload(item)))["status"], "ready")
 
     def test_zero_hard_gate_cannot_pass_or_soft_stop(self):
