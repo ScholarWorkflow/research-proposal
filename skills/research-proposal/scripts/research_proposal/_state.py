@@ -697,12 +697,12 @@ def _next_steps(work: dict) -> list:
 
 
 CANDIDATE_GATES = ("pass", "pending", "soft_stop", "hard_stop", "merge")
-STOP_REASONS = ("novelty_zero", "gap_zero", "problem_invalid")
+STOP_REASONS = ("novelty_zero", "gap_zero", "problem_invalid", "no_remaining_research")
 NO_TOTAL_GATES = ("pending", "hard_stop", "merge")
 # 两道硬门槛项名；判决与分数要对齐，分数与判决也要对齐。
 HARD_GATE_ITEMS = ("新意落点", "空白成因")
 # 每条停因要求哪道硬门槛恰好是 0：某道门槛记 0 才能用它的停因（`problem_invalid`
-# 不在九项里，不要求任何一项为 0）。
+# 与 `no_remaining_research` 不在九项里，不要求任何一项为 0）。
 STOP_REASON_GATE = {"novelty_zero": "新意落点", "gap_zero": "空白成因"}
 CANDIDATE_REQUIRED = (
     "id", "question", "statement_version", "gate",
@@ -963,8 +963,8 @@ def _gate_score_alignment(label: str, item: dict, gate: str, scores: dict,
         # 否则已经收集到的问题和另一个对象的问题都返回不了。
         required = STOP_REASON_GATE.get(reason) if isinstance(reason, str) else None
         if required is None:
-            # `problem_invalid` 不是九项之一，不要求哪一项为 0；
-            # 非法停因已在 `_gate_problems` 报过，这里不重复报。
+            # `problem_invalid` 与 `no_remaining_research` 不是九项之一，
+            # 不要求哪一项为 0；非法停因已在 `_gate_problems` 报过，这里不重复报。
             # `hard_stop` 本来就不给总分，分母与它无关。
             return problems
         if valued.get(required) != 0:
