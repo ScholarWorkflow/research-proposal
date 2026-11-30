@@ -479,6 +479,12 @@ class VerdictRecordTests(ComponentCase):
                       missing=["反例还待核"])
         self.assertEqual(self.save(self.materials(candidate_scores=payload(item)))["status"], "ready")
 
+    def test_no_remaining_research_needs_no_zero_gate(self):
+        """`no_remaining_research` 不在九项里，不要求哪一项为 0，也不引用分数。"""
+        item = record(gate="hard_stop", total=None, stop_reason="no_remaining_research",
+                      missing=[])
+        self.assertEqual(self.save(self.materials(candidate_scores=payload(item)))["status"], "ready")
+
     def test_zero_hard_gate_cannot_pass_or_soft_stop(self):
         """硬门槛记 0 却记可推进或备选，会让未过门槛的候选进入推荐。"""
         for gate, gate_item in (("pass", "空白成因"), ("pass", "新意落点"),
